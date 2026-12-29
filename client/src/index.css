@@ -1,0 +1,71 @@
+@import 'tailwindcss';
+
+/* Every colour in the app is defined here. Use the names (bg-brand, text-muted), never raw values. */
+@theme {
+  --color-canvas: #f4f7f5;
+  --color-surface: #ffffff;
+  --color-ink: #13241f;
+  --color-muted: #52645e;
+  --color-line: #d5dfda;
+  --color-control: #7f918a;
+  --color-brand: #0f5c4a;
+  --color-brand-strong: #0a4538;
+  --color-brand-soft: #e0efe9;
+  --color-on-brand: #ffffff;
+  --color-you: #f2b134; /* always means "you" in the queue */
+  --color-on-you: #2b1d00;
+  --color-danger: #b3261e;
+  --color-danger-soft: #fbe9e7;
+
+  /* System fonts: nothing to download. */
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+}
+
+/* Dark mode follows the device and uses less power on OLED screens. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-canvas: #0c1412;
+    --color-surface: #14201c;
+    --color-ink: #e6efeb;
+    --color-muted: #9db0a8;
+    --color-line: #2a3a34;
+    --color-control: #6d8078;
+    --color-brand: #4fc3a1;
+    --color-brand-strong: #74d5b8;
+    --color-brand-soft: #1b352d;
+    --color-on-brand: #06231b;
+    --color-danger: #ff9b91;
+    --color-danger-soft: #3a1c19;
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light dark;
+  }
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply text-balance;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  dialog::backdrop {
+    background: rgb(0 0 0 / 0.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
