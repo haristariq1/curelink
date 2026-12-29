@@ -94,3 +94,4 @@ A request travels one way: **route → validator → controller → service → 
 
 Render's free plan sleeps when nobody visits, and reminders are not sent while it sleeps. Use a paid instance
 for a real clinic.
+# CureLink-
